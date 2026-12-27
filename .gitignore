@@ -1,0 +1,18 @@
+# Local interpreters and editor settings
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+
+# Local requests, exports and credentials
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.csv
+*.xlsx
+private/
