@@ -50,13 +50,15 @@ for n, vatUe in enumerate(NIPdf["VATUE"]):
     NIPdf.at[n,"GateResponse"] = response.status_code #response http status code
     NIPdf.at[n,"GateTextResponse"] = r.status_codes._codes[response.status_code][0] #response http code description
     if response.status_code == 200:
-        NIPdf.at[n, "Response"] = response.text.split("<valid>",1)[1].split("</valid>",1)[0]
-        if "</traderName>" in response.text:
-            NIPdf.at[n, "CompanyName"] = response.text.split("<traderName>", 1)[1].split("</traderName>", 1)[0]
-        if "</traderAddress>" in response.text:
-            NIPdf.at[n, "CompanyAddress"] = response.text.split("<traderAddress>", 1)[1].split("</traderAddress>", 1)[0]
-        if "</traderCompanyType>" in response.text:
-            NIPdf.at[n, "CompanyType"] = response.text.split("<traderCompanyType>", 1)[1].split("</traderCompanyType>", 1)[0]
+        xml = response.text
+        NIPdf.at[n, "Response"] = xml.split("<valid>", 1)[1].split("</valid>", 1)[0]
+        for opening, closing, column in (
+            ("<traderName>", "</traderName>", "CompanyName"),
+            ("<traderAddress>", "</traderAddress>", "CompanyAddress"),
+            ("<traderCompanyType>", "</traderCompanyType>", "CompanyType"),
+        ):
+            if closing in xml:
+                NIPdf.at[n, column] = xml.split(opening, 1)[1].split(closing, 1)[0]
         if NIPdf.at[n, "CompanyType"] == "---":
             NIPdf.at[n, "CompanyType"] = None
 

@@ -44,8 +44,9 @@ for n, NIP in enumerate(NIPdf["NIP"]):
     NIPdf.at[n,"GateResponse"] = response.status_code #response http status code
     NIPdf.at[n,"GateTextResponse"] = r.status_codes._codes[response.status_code][0] #response http code description
     if response.status_code == 200:
-        NIPdf.at[n, "MFResponse"] = response.text.split("<Kod>",1)[1].split("</Kod",1)[0] #response letter from mf gate
-        NIPdf.at[n, "MFTextResponse"] = response.text.split("<Komunikat>",1)[1].split("</Komunikat",1)[0] #response text from mf gate
+        xml = response.text
+        NIPdf.at[n, "MFResponse"] = xml.split("<Kod>", 1)[1].split("</Kod", 1)[0]
+        NIPdf.at[n, "MFTextResponse"] = xml.split("<Komunikat>", 1)[1].split("</Komunikat", 1)[0]
 
 ###SQL Server output
 #SQL_out = NIPdf
